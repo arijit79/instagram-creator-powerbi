@@ -1,0 +1,16 @@
+// Instagram Creator Engagement and Brand Deal Analysis
+// Font used on dashboard preview: Didot style display serif
+// Honest note: no .pbix file is included. Recreate in Power BI Desktop from the cleaned CSV using these measures.
+Total Value = SUM ( Data[engagements_per_post] )
+Average Value = AVERAGE ( Data[engagements_per_post] )
+Median Value = MEDIAN ( Data[engagements_per_post] )
+Record Count = COUNTROWS ( Data )
+Flag Rate % = DIVIDE ( SUM ( Data[brand_deal_received] ), COUNTROWS ( Data ) ) * 100
+Average Secondary = AVERAGE ( Data[posts_per_month] )
+Top Category Share % =
+VAR TopTotal = MAXX ( VALUES ( Data[creator_niche] ), CALCULATE ( SUM ( Data[engagements_per_post] ) ) )
+RETURN DIVIDE ( TopTotal, CALCULATE ( SUM ( Data[engagements_per_post] ), ALL ( Data ) ) ) * 100
+Monthly Growth % =
+VAR CurrentMonth = [Total Value]
+VAR PreviousMonth = CALCULATE ( [Total Value], DATEADD ( Data[date], -1, MONTH ) )
+RETURN DIVIDE ( CurrentMonth - PreviousMonth, PreviousMonth ) * 100
